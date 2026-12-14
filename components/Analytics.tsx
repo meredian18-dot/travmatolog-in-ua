@@ -13,7 +13,7 @@ declare global {
 const ID = "G-5VGYV62NPE";
 const ADS_ID = "AW-948727039";
 const ADS_CONTACT_CONVERSION = "AW-948727039/e0ONCP3TnswdEP_ZscQD";
-const CONSENT_KEY = "travmatolog-analytics-consent";
+const CONSENT_KEY = "travmatolog-measurement-consent-v2";
 
 export default function Analytics() {
   const [consent, setConsent] = useState<"unknown" | "yes" | "no">("unknown");
@@ -80,7 +80,7 @@ gtag('config', '${ADS_ID}', { send_page_view: false, allow_ad_personalization_si
       )}
       {consent === "unknown" && (
         <aside role="dialog" aria-label="Аналітичні файли cookie" className="fixed bottom-4 left-4 right-4 z-50 mx-auto max-w-xl rounded-xl border border-neutral-300 bg-white p-4 text-neutral-900 shadow-lg">
-          <p className="text-sm">Ми використовуємо необов'язкову аналітику відвідуваності, щоб покращувати сайт. Ви можете погодитися або відмовитися.</p>
+          <p className="text-sm">За вашою згодою ми використовуємо Google Analytics для аналізу відвідуваності та Google Ads для оцінки натискань кнопок зв’язку після реклами. Це необов’язково: ви можете відмовитися.</p>
           <div className="mt-3 flex gap-3">
             <button type="button" className="rounded-md bg-neutral-900 px-4 py-2 text-sm text-white" onClick={() => save("yes")}>Погоджуюся</button>
             <button type="button" className="rounded-md border border-neutral-400 px-4 py-2 text-sm" onClick={() => save("no")}>Відмовитися</button>
