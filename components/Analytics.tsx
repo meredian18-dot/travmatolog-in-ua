@@ -11,6 +11,8 @@ declare global {
 }
 
 const ID = "G-5VGYV62NPE";
+const ADS_ID = "AW-948727039";
+const ADS_CONTACT_CONVERSION = "AW-948727039/e0ONCP3TnswdEP_ZscQD";
 const CONSENT_KEY = "travmatolog-analytics-consent";
 
 export default function Analytics() {
@@ -34,11 +36,21 @@ export default function Analytics() {
       else if (href.startsWith("mailto:")) channel = "email";
       else if (href.startsWith("https://t.me/")) channel = "telegram";
       else if (href.startsWith("https://wa.me/")) channel = "whatsapp";
-      if (channel) window.gtag?.("event", "contact_click", {
+      if (!channel) return;
+      // Preserve GA4 contact reporting without routing these events to Google Ads.
+      window.gtag?.("event", "contact_click", {
+        send_to: ID,
         contact_channel: channel,
         page_path: window.location.pathname,
         page_language: window.location.pathname.split("/")[1] || "unknown",
       });
+      // An Ads conversion represents a click to a messenger, not a confirmed patient lead.
+      // Do not pass medical data, personal details, or page URLs to this event.
+      if (channel === "telegram" || channel === "whatsapp") {
+        window.gtag?.("event", "conversion", {
+          send_to: ADS_CONTACT_CONVERSION,
+        });
+      }
     };
     document.addEventListener("click", onContactClick);
     return () => document.removeEventListener("click", onContactClick);
@@ -61,7 +73,8 @@ export default function Analytics() {
 function gtag(){dataLayer.push(arguments);}
 window.gtag = gtag;
 gtag('js', new Date());
-gtag('config', '${ID}', { send_page_view: true, page_language: window.location.pathname.split('/')[1] || 'unknown' });`}
+gtag('config', '${ID}', { send_page_view: true, page_language: window.location.pathname.split('/')[1] || 'unknown' });
+gtag('config', '${ADS_ID}', { send_page_view: false, allow_ad_personalization_signals: false });`}
           </Script>
         </>
       )}
