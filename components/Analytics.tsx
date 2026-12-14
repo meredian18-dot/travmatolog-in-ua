@@ -11,8 +11,8 @@ declare global {
 }
 
 const ID = "G-5VGYV62NPE";
-const ADS_ID = "AW-948727039";
-const ADS_CONTACT_CONVERSION = "AW-948727039/e0ONCP3TnswdEP_ZscQD";
+const ADS_ID = "AW-18634543825";
+const ADS_CONTACT_CONVERSION = "AW-18634543825/xMVxCJnvnMwdENGl0rVF";
 const CONSENT_KEY = "travmatolog-measurement-consent-v2";
 
 export default function Analytics() {
@@ -49,6 +49,8 @@ export default function Analytics() {
       if (channel === "telegram" || channel === "whatsapp") {
         window.gtag?.("event", "conversion", {
           send_to: ADS_CONTACT_CONVERSION,
+          value: 1.0,
+          currency: "UAH",
         });
       }
     };
