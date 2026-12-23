@@ -499,8 +499,25 @@ function RichDetail({
                 {article.title}
               </h1>
               <p className="mt-5 text-white/80 text-lg sm:text-xl font-light leading-relaxed">
-                {slug === "avn" ? avnOpening[lang].lead : article.lead}
+                {slug === "hip-replacement" && lang === "uk"
+                  ? "Біль у кульшовому суглобі обмежує ходьбу та повсякденне життя? Під час консультації визначаємо, чи доцільне ендопротезування, які існують альтернативи та як спланувати лікування саме у вашому випадку."
+                  : slug === "avn" ? avnOpening[lang].lead : article.lead}
               </p>
+              {slug === "hip-replacement" && lang === "uk" && (
+                <div className="mt-6 space-y-4">
+                  <p className="text-sm sm:text-base text-white/85 leading-relaxed">
+                    Максим Байда — ортопед-травматолог. Індивідуальне планування операції, вибору ендопротеза та післяопераційного відновлення.
+                  </p>
+                  <div className="flex flex-col sm:flex-row flex-wrap gap-3">
+                    <a href={CONTACTS.telegramHref} className="btn-metallic inline-flex items-center justify-center gap-3 px-6 py-3.5 text-sm font-semibold text-white">
+                      Обговорити можливість операції <span aria-hidden="true">→</span>
+                    </a>
+                    <a href="#hip-clinical-case" className="inline-flex items-center justify-center rounded-[8px] border border-white/45 px-5 py-3.5 text-sm font-medium text-white hover:bg-white/10">
+                      Переглянути клінічний випадок
+                    </a>
+                  </div>
+                </div>
+              )}
             </div>
           </div>
         </div>
@@ -542,12 +559,15 @@ function RichDetail({
             {groupBlocks(article.blocks).map((group, i) => {
               if (group.kind === "divider") {
                 return (
-                  <h2
-                    key={i}
-                    className="mt-14 mb-6 pb-3 border-b border-hairline label-caps text-ink-muted text-[12px] font-semibold"
-                  >
-                    {group.heading}
-                  </h2>
+                  // The clinical-case card directly below already has its own heading.
+                  slug === "hip-replacement" && lang === "uk" && group.heading?.startsWith("Клінічний випадок:")
+                    ? null
+                    : <h2
+                        key={i}
+                        className="mt-14 mb-6 pb-3 border-b border-hairline label-caps text-ink-muted text-[12px] font-semibold"
+                      >
+                        {group.heading}
+                      </h2>
                 );
               }
 
@@ -582,7 +602,11 @@ function RichDetail({
               const block = group.block;
               const caseLayout = isTha && !!block.caseImages?.length;
               return (
-                <div key={i} className="mt-6 rounded-[8px] border border-hairline bg-cream/60 p-6 lg:p-7">
+                <div
+                  key={i}
+                  id={slug === "hip-replacement" && lang === "uk" && caseLayout ? "hip-clinical-case" : undefined}
+                  className="mt-6 rounded-[8px] border border-hairline bg-cream/60 p-6 lg:p-7 scroll-mt-24"
+                >
                   {block.heading && (isRich ? <h2 className="font-sans font-medium text-ink text-lg mb-3">{block.heading}</h2> : <h3 className="font-sans font-medium text-ink text-lg mb-3">{block.heading}</h3>)}
                   {slug === "avn" && block.heading?.includes(({ uk: "Суглобозберігаючі операції", en: "Joint-preserving surgery", de: "Gelenkerhaltende Operationen", pl: "Operacje oszczędzające staw" } as Record<Locale, string>)[lang]) ? (
                     <div className="space-y-6 text-ink leading-relaxed">
@@ -705,6 +729,25 @@ function RichDetail({
                   ) : (
                     <div className="space-y-3.5 text-ink leading-relaxed">
                       <BlockBody block={block} />
+                    </div>
+                  )}
+                  {slug === "hip-replacement" && lang === "uk" && block.heading === "Коли варто розглянути заміну кульшового суглоба?" && (
+                    <section aria-labelledby="hip-first-contact-title" className="mt-7 rounded-[8px] border border-hairline bg-white p-5 sm:p-7">
+                      <h3 id="hip-first-contact-title" className="font-sans text-xl font-semibold text-ink mb-3">Як розпочати консультацію?</h3>
+                      <ol className="list-decimal pl-5 space-y-2 text-ink leading-relaxed">
+                        <li>Коротко опишіть, де і як давно болить суглоб, що обмежує рухи та яке лікування вже проводилося.</li>
+                        <li>Якщо є рентгенограми або висновки обстежень, повідомте про них під час першого контакту.</li>
+                        <li>Узгодимо подальші кроки: необхідні обстеження, очну консультацію та можливі варіанти лікування.</li>
+                      </ol>
+                      <p className="mt-3 text-sm text-ink-muted">Попереднє спілкування не замінює клінічного огляду; не надсилайте медичні документи, доки не узгодимо відповідний канал зв’язку.</p>
+                      <a href={CONTACTS.telegramHref} className="mt-5 btn-metallic inline-flex w-full sm:w-auto items-center justify-center gap-3 px-6 py-3.5 text-sm font-semibold text-white">Написати щодо консультації <span aria-hidden="true">→</span></a>
+                    </section>
+                  )}
+                  {slug === "hip-replacement" && lang === "uk" && block.heading === "Скільки коштує ендопротезування кульшового суглоба?" && (
+                    <div className="mt-6 rounded-[8px] border border-hairline bg-white p-5 sm:p-6">
+                      <h3 className="font-sans text-lg font-semibold text-ink mb-2">Як дізнатися вартість операції у вашому випадку?</h3>
+                      <p className="text-ink leading-relaxed">Вартість визначається індивідуально відповідно до обраного ендопротеза, складності втручання й умов лікування. Після оцінки клінічної ситуації та узгодження плану можна обговорити індивідуальний кошторис.</p>
+                      <a href={CONTACTS.telegramHref} className="mt-4 btn-metallic inline-flex w-full sm:w-auto items-center justify-center gap-3 px-6 py-3.5 text-sm font-semibold text-white">Обговорити вартість і план лікування <span aria-hidden="true">→</span></a>
                     </div>
                   )}
                 </div>
