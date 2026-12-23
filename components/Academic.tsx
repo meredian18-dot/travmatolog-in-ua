@@ -16,64 +16,8 @@ const publications = [
                   summary: "Опис підходу до тимчасової стабілізації під час етапної реконструкції великих дефектів довгих кісток.",
                   url: "https://pubmed.ncbi.nlm.nih.gov/42582209/",
                   doi: "10.5005/jp-journals-10080-1664",
-                },
-                {
-                  title: "Біомеханіка тимчасової внутрішньої стабілізації",
-                  original: "Temporary internal stabilisation for staged reconstruction of critical long-bone defects: A biomechanical study",
-                  journal: "Injury · 2026",
-                  summary: "Біомеханічне дослідження конструкції для тимчасової стабілізації на етапах реконструктивного лікування.",
-                  url: "https://pubmed.ncbi.nlm.nih.gov/42784911/",
-                  doi: "10.1016/j.injury.2026.113731",
-                },
-                {
-                  title: "Концепція вибухової травми та шкала BTSS",
-                  original: "Blastotrauma: Concept and development of the blast trauma severity scale (BTSS) for explosion-related injuries",
-                  journal: "Wiadomości Lekarskie · 2026",
-                  summary: "Опис концепції вибухової травми та п'ятикомпонентної шкали BTSS на основі ретроспективних клінічних спостережень.",
-                  url: "https://pubmed.ncbi.nlm.nih.gov/42536950/",
-                  doi: "10.36740/WLek/222591",
-                },
-                {
-                  title: "BAIDA Clinical Decision Cycle — циклічна підтримка клінічних рішень",
-                  original: "BAIDA Clinical Decision Cycle: концептуальна циклічна модель підтримки клінічного ухвалення рішень при бойових ушкодженнях кінцівок",
-                  journal: "Український медичний часопис · 2026",
-                  summary: "Концептуальна модель послідовної оцінки та адаптації лікувальної тактики при бойових ушкодженнях кінцівок; потребує подальшої валідації.",
-                  url: "https://umj.com.ua/uk/publikatsia-280236-baida-clinical-decision-cycle-kontseptualna-tsiklichna-model-pidtrimki-klinichnogo-uhvalennya-rishen-pri-bojovih-ushkodzhennyah-kintsivok",
-                  doi: "10.32471/umj.1680-3051.280236",
-                },
-                {
-                  title: "Огляд сучасних досліджень бойових ушкоджень кінцівок",
-                  original: "Аналіз сучасних наукових джерел щодо бойових ушкоджень кінцівок: типологія, наслідки та перспективи лікування",
-                  journal: "Медична наука України · 2025",
-                  summary: "Огляд наукових джерел про вибухові ушкодження, реконструктивні стратегії та проблеми оцінювання тяжкості травми.",
-                  url: "https://doi.org/10.32345/2664-4738.4.2025.15",
-                  doi: "10.32345/2664-4738.4.2025.15",
-                },
-                {
-                  title: "Патофізіологія бойових ушкоджень нижніх кінцівок",
-                  original: "Pathophysiological mechanisms of combat injuries of the lower extremities and their impact on the choice of surgical tactics",
-                  journal: "Український науково-медичний молодіжний журнал · 2026",
-                  summary: "Огляд механізмів тканинних ушкоджень при бойовій травмі та їхнього значення для планування хірургічного лікування.",
-                  url: "https://mmj.nmuofficial.com/index.php/journal/article/download/684/607",
-                  doi: "10.32345/USMYJ.3(164).2026.119-127",
-                },
-                {
-                  title: "Жорсткість різних модифікацій кільцевих фіксаторів",
-                  original: "Stiffness parameters of various modifications of ring fixator",
-                  journal: "Медична наука України · 2022",
-                  summary: "Експериментальне порівняння конструкцій кільцевих апаратів зовнішньої фіксації та оцінка їхньої механічної жорсткості.",
-                  url: "https://doi.org/10.32345/2664-4738.3.2022.05",
-                  doi: "10.32345/2664-4738.3.2022.05",
-                },
-                {
-                  title: "Антизгортальна терапія у комплексному лікуванні незрощень гомілки",
-                  original: "Використання антизгортальних препаратів у комплексному лікуванні незрощень кісток гомілки",
-                  journal: "Медична наука України · 2022",
-                  summary: "Дослідження комплексного підходу до лікування незрощень кісток гомілки з аналізом показників гемостазу й місцевого стану тканин.",
-                  url: "https://doi.org/10.32345/2664-4738.4.2022.09",
-                  doi: "10.32345/2664-4738.4.2022.09",
-                },
-              ];
+                }
+];
 
 
 export default function Academic({ dict, lang }: { dict: Dict; lang: string }) {
@@ -149,25 +93,18 @@ export default function Academic({ dict, lang }: { dict: Dict; lang: string }) {
                 </article>
               ))}
             </div>
-            <details className="group mt-4 rounded-[8px] border border-white/20">
-              <summary className="cursor-pointer flex items-center justify-between gap-3 px-5 py-4 text-sm sm:text-base font-medium list-none [&::-webkit-details-marker]:hidden">
-                <span>Переглянути ще 6 наукових публікацій</span>
-                <span aria-hidden="true" className="text-xl leading-none group-open:rotate-45 transition-transform">+</span>
-              </summary>
-              <div className="border-t border-white/20 px-5">
-                {publications.slice(3).map((publication) => (
-                  <article key={publication.doi} className="py-4 border-b border-white/15 last:border-b-0">
-                    <p className="text-xs text-white/60 mb-1">{publication.journal}</p>
-                    <h4 className="text-sm sm:text-base font-medium leading-snug">{publication.title}</h4>
-                    <p className="text-xs text-white/65 mt-1" lang="en">{publication.original}</p>
-                    <a href={publication.url} target="_blank" rel="noopener noreferrer" className="inline-block mt-2 text-sm underline underline-offset-4 hover:text-white/75">
-                      Першоджерело · DOI: {publication.doi} ↗
-                    </a>
-                  </article>
-                ))}
-              </div>
-            </details>
-            <p className="mt-6 text-sm text-white/70">Інші роботи та актуальний перелік публікацій: <a className="underline underline-offset-4 hover:text-white" href="https://orcid.org/0009-0002-3861-8116" target="_blank" rel="noopener noreferrer">ORCID 0009-0002-3861-8116 ↗</a></p>
+            <p className="mt-5 text-sm sm:text-base text-white/80 leading-relaxed">
+              Інші мої наукові публікації можна переглянути в
+              {" "}
+              <a
+                href="https://orcid.org/0009-0002-3861-8116"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="font-medium text-white underline underline-offset-4 hover:text-white/70"
+              >
+                профілі ORCID ↗
+              </a>.
+            </p>
           </section>
         )}
       </div>
