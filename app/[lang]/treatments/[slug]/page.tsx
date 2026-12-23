@@ -222,7 +222,7 @@ export default async function TreatmentDetail({
     author: { "@type": "Person", name: "Maksym Baida", jobTitle: "Orthopaedic trauma surgeon", url: `https://travmatolog.in.ua/${loc}/#about-doctor` },
     publisher: { "@type": "Organization", name: "travmatolog.in.ua", url: "https://travmatolog.in.ua/" },
   } : null;
-  const crumbs = (slug === "arthroscopy" || slug === "avn" || slug === "knee-replacement" || slug === "shoulder-replacement" || slug === "limb-lengthening" || slug === "osteosynthesis") ? {
+  const crumbs = (loc === "uk" || slug === "arthroscopy" || slug === "avn" || slug === "knee-replacement" || slug === "shoulder-replacement" || slug === "limb-lengthening" || slug === "osteosynthesis") ? {
     "@context": "https://schema.org",
     "@type": "BreadcrumbList",
     itemListElement: [
@@ -466,6 +466,37 @@ function RichDetail({
     en: { heading: "Related treatments", links: [{ slug: "avn", label: "Avascular necrosis of the femoral head" }, { slug: "revision-arthroplasty", label: "Revision joint replacement" }] },
     de: { heading: "Verwandte Behandlungen", links: [{ slug: "avn", label: "Hüftkopfnekrose" }, { slug: "revision-arthroplasty", label: "Wechseloperation einer Endoprothese" }] },
     pl: { heading: "Powiązane metody leczenia", links: [{ slug: "avn", label: "Jałowa martwica głowy kości udowej" }, { slug: "revision-arthroplasty", label: "Rewizja endoprotezy" }] },
+  };
+  // Ukrainian-only links between closely related conditions and procedures.
+  const clinicalConnectionsUk: Record<string, { intro: string; links: { slug: string; label: string }[] }> = {
+    avn: { intro: "Метод лікування залежить від стадії некрозу, стану суглоба та клінічних проявів.", links: [
+      { slug: "hip-replacement", label: "Коли розглядають ендопротезування кульшового суглоба" },
+    ] },
+    arthroscopy: { intro: "Тактика лікування залежить від характеру пошкодження й стану суглоба.", links: [
+      { slug: "knee-replacement", label: "Ендопротезування колінного суглоба при вираженому артрозі" },
+      { slug: "shoulder-replacement", label: "Ендопротезування плечового суглоба" },
+    ] },
+    osteosynthesis: { intro: "Якщо після перелому виникло незрощення, деформація або значна втрата кістки, може знадобитися реконструктивне лікування.", links: [
+      { slug: "trauma-reconstruction", label: "Лікування незрощень і наслідків переломів" },
+      { slug: "bone-defects", label: "Реконструкція великих дефектів кісток" },
+    ] },
+    "trauma-reconstruction": { intro: "Для планування лікування наслідків травми важливо встановити причину порушення зрощення або функції кінцівки.", links: [
+      { slug: "osteosynthesis", label: "Остеосинтез та оперативне лікування переломів" },
+      { slug: "bone-defects", label: "Реконструкція критичних дефектів кісткової тканини" },
+    ] },
+    "bone-defects": { intro: "Складні кісткові дефекти потребують індивідуальної оцінки реконструктивних можливостей.", links: [
+      { slug: "trauma-reconstruction", label: "Реконструкція наслідків тяжких травм" },
+      { slug: "3d-implants", label: "Індивідуальні 3D-імпланти для складних реконструкцій" },
+    ] },
+    "revision-arthroplasty": { intro: "Повторне втручання планують з урахуванням типу первинного ендопреза, стану кістки та причини ускладнення.", links: [
+      { slug: "hip-replacement", label: "Первинне ендопротезування кульшового суглоба" },
+      { slug: "knee-replacement", label: "Первинне ендопротезування колінного суглоба" },
+      { slug: "3d-implants", label: "Індивідуальні 3D-імпланти у складних випадках" },
+    ] },
+    "3d-implants": { intro: "Індивідуальні імпланти розглядають, коли стандартні рішення можуть бути недостатніми.", links: [
+      { slug: "bone-defects", label: "Реконструкція критичних дефектів кісток" },
+      { slug: "revision-arthroplasty", label: "Складне ревізійне ендопротезування" },
+    ] },
   };
   const zoomHint: Record<Locale, string> = { uk: "Натисніть на зображення, щоб збільшити", en: "Select the image to enlarge", de: "Bild zum Vergrößern auswählen", pl: "Kliknij obraz, aby powiększyć" };
 
@@ -755,6 +786,23 @@ function RichDetail({
             })}
           </div>
 
+          {lang === "uk" && clinicalConnectionsUk[slug] && (
+            <nav aria-label="Суміжні клінічні питання" className="mt-10 rounded-[8px] border border-hairline bg-white p-5 sm:p-7">
+              <h2 className="font-sans text-lg font-semibold text-ink mb-2">Пов’язані стани та методи лікування</h2>
+              <p className="text-ink-muted text-sm sm:text-base leading-relaxed mb-4">{clinicalConnectionsUk[slug].intro}</p>
+              <ul className="space-y-3">
+                {clinicalConnectionsUk[slug].links
+                  .filter((item) => !!getDirections("uk").articles[item.slug])
+                  .map((item) => (
+                    <li key={item.slug}>
+                      <a className="text-tan-dark underline underline-offset-4 hover:no-underline" href={BASE + "/uk/treatments/" + item.slug + "/"}>
+                        {item.label}
+                      </a>
+                    </li>
+                  ))}
+              </ul>
+            </nav>
+          )}
           {(isTha || slug === "knee-replacement" || slug === "shoulder-replacement") && (
             <nav aria-label={related[lang].heading} className="mt-12 border-t border-hairline pt-8">
               <h2 className="text-lg font-medium text-ink mb-3">{related[lang].heading}</h2>
