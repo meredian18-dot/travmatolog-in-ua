@@ -1,69 +1,6 @@
 import type { Dict } from "@/app/i18n";
 
-export default function Academic({ dict, lang }: { dict: Dict; lang: string }) {
-  const t = dict.academic;
-  return (
-    <section id="academic" className="bg-tan-dark text-white py-20 sm:py-28 scroll-mt-24">
-      <div className="mx-auto max-w-[1440px] px-5 sm:px-8">
-        {/* Section header */}
-        <div className="flex items-center gap-4 mb-12 label-caps-sm text-white/55">
-          <span>04</span>
-          <span className="w-16 h-px bg-white/25" />
-          <span>{t.sectionLabel}</span>
-        </div>
-
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-20 items-start">
-          {/* Text */}
-          <div className="lg:col-span-7">
-            <h2 className="font-sans leading-[1.05] tracking-[-0.02em] text-[clamp(2rem,4vw,3.25rem)] mb-8">
-              <span className="font-light">{t.headingLight}</span>
-              <span className="font-extrabold">{t.headingBold}</span>
-              <span className="font-serif italic font-medium text-tan">.</span>
-            </h2>
-
-            <div className="space-y-5 text-white/85 leading-relaxed text-lg max-w-2xl">
-              {t.paragraphs.map((p, i) => (
-                <p key={i} className={i === 0 ? "" : "text-white/70 text-[17px]"}>
-                  {p}
-                </p>
-              ))}
-            </div>
-
-            {/* Accent phrase */}
-            <blockquote className="mt-12 pl-6 border-l-2 border-tan font-serif italic text-white/90 leading-snug text-[clamp(1.25rem,2vw,1.625rem)] max-w-xl">
-              {t.quote}
-            </blockquote>
-          </div>
-
-          {/* Mini-cards */}
-          <div className="lg:col-span-5">
-            <div className="border-y border-white/15 divide-y divide-white/15">
-              {t.miniCards.map((card, i) => (
-                <div key={card} className="flex items-center gap-5 py-6">
-                  <span className="font-serif italic text-2xl text-white/40 leading-none w-8">
-                    {`0${i + 1}`}
-                  </span>
-                  <span className="font-sans font-medium text-white text-lg leading-snug">
-                    {card}
-                  </span>
-                </div>
-              ))}
-            </div>
-          </div>
-        </div>
-        {lang === "uk" && (
-          <section aria-labelledby="scientific-publications-title" className="mt-16 border-t border-white/20 pt-10 sm:mt-20 sm:pt-12">
-            <div className="mb-7">
-              <p className="label-caps-sm text-white/60 mb-3">Перевірені наукові джерела</p>
-              <h3 id="scientific-publications-title" className="font-sans text-2xl sm:text-3xl font-semibold tracking-tight">
-                Наукові публікації
-              </h3>
-              <p className="mt-3 max-w-3xl text-white/75 leading-relaxed">
-                Вибрані наукові публікації за участю Максима Байди, від ранніх робіт із лікування незрощень до сучасних досліджень бойових травм та реконструктивної хірургії. Вихідні дані перевіряються за посиланнями на PubMed або сторінки журналів.
-              </p>
-            </div>
-            <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-4">
-              {[
+const publications = [
                 {
                   title: "Шкала тяжкості бойових ушкоджень кінцівок (BTSS)",
                   original: "Blast Trauma Severity Scale for Combat-Related Extremity Injuries: Development and Internal Validation in 387 Military Patients",
@@ -136,21 +73,100 @@ export default function Academic({ dict, lang }: { dict: Dict; lang: string }) {
                   url: "https://doi.org/10.32345/2664-4738.4.2022.09",
                   doi: "10.32345/2664-4738.4.2022.09",
                 },
-              ].map((publication) => (
-                <article key={publication.doi} className="flex flex-col rounded-[10px] border border-white/25 bg-white/10 p-5 sm:p-6">
-                  <p className="text-sm text-white/65 mb-3">{publication.journal}</p>
-                  <h4 className="text-lg font-semibold leading-snug mb-3">{publication.title}</h4>
-                  <p className="text-xs text-white/65 leading-relaxed mb-4">{publication.original}</p>
-                  <p className="text-sm leading-relaxed text-white/85 mb-6">{publication.summary}</p>
-                  <div className="mt-auto pt-4 border-t border-white/20 flex flex-wrap items-center gap-x-4 gap-y-2">
-                    <a href={publication.url} target="_blank" rel="noopener noreferrer" className="text-sm underline underline-offset-4 font-medium hover:text-white/70">
-                      Переглянути першоджерело ↗
-                    </a>
-                    <span className="text-xs text-white/60">DOI: {publication.doi}</span>
-                  </div>
+              ];
+
+
+export default function Academic({ dict, lang }: { dict: Dict; lang: string }) {
+  const t = dict.academic;
+  return (
+    <section id="academic" className="bg-tan-dark text-white py-20 sm:py-28 scroll-mt-24">
+      <div className="mx-auto max-w-[1440px] px-5 sm:px-8">
+        {/* Section header */}
+        <div className="flex items-center gap-4 mb-12 label-caps-sm text-white/55">
+          <span>04</span>
+          <span className="w-16 h-px bg-white/25" />
+          <span>{t.sectionLabel}</span>
+        </div>
+
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-20 items-start">
+          {/* Text */}
+          <div className="lg:col-span-7">
+            <h2 className="font-sans leading-[1.05] tracking-[-0.02em] text-[clamp(2rem,4vw,3.25rem)] mb-8">
+              <span className="font-light">{t.headingLight}</span>
+              <span className="font-extrabold">{t.headingBold}</span>
+              <span className="font-serif italic font-medium text-tan">.</span>
+            </h2>
+
+            <div className="space-y-5 text-white/85 leading-relaxed text-lg max-w-2xl">
+              {t.paragraphs.map((p, i) => (
+                <p key={i} className={i === 0 ? "" : "text-white/70 text-[17px]"}>
+                  {p}
+                </p>
+              ))}
+            </div>
+
+            {/* Accent phrase */}
+            <blockquote className="mt-12 pl-6 border-l-2 border-tan font-serif italic text-white/90 leading-snug text-[clamp(1.25rem,2vw,1.625rem)] max-w-xl">
+              {t.quote}
+            </blockquote>
+          </div>
+
+          {/* Mini-cards */}
+          <div className="lg:col-span-5">
+            <div className="border-y border-white/15 divide-y divide-white/15">
+              {t.miniCards.map((card, i) => (
+                <div key={card} className="flex items-center gap-5 py-6">
+                  <span className="font-serif italic text-2xl text-white/40 leading-none w-8">
+                    {`0${i + 1}`}
+                  </span>
+                  <span className="font-sans font-medium text-white text-lg leading-snug">
+                    {card}
+                  </span>
+                </div>
+              ))}
+            </div>
+          </div>
+        </div>
+        {lang === "uk" && (
+          <section aria-labelledby="scientific-publications-title" className="mt-10 border-t border-white/20 pt-7 sm:mt-12 sm:pt-8">
+            <div className="mb-5">
+              <p className="label-caps-sm text-white/60 mb-3">Перевірені наукові джерела</p>
+              <h3 id="scientific-publications-title" className="font-sans text-2xl sm:text-3xl font-semibold tracking-tight">
+                Наукові публікації
+              </h3>
+              <p className="mt-3 max-w-3xl text-white/75 leading-relaxed">
+                Вибрані публікації за участю Максима Байди. Бібліографічні дані та DOI доступні за посиланнями на першоджерела.
+              </p>
+            </div>
+            <div className="grid grid-cols-1 lg:grid-cols-3 gap-3">
+              {publications.slice(0, 3).map((publication) => (
+                <article key={publication.doi} className="rounded-[8px] border border-white/20 bg-white/5 px-5 py-4">
+                  <p className="text-xs text-white/60 mb-2">{publication.journal}</p>
+                  <h4 className="font-semibold text-base leading-snug mb-3">{publication.title}</h4>
+                  <a href={publication.url} target="_blank" rel="noopener noreferrer" className="text-sm text-white/90 underline underline-offset-4 hover:text-white">
+                    Публікація та DOI ↗
+                  </a>
                 </article>
               ))}
             </div>
+            <details className="group mt-4 rounded-[8px] border border-white/20">
+              <summary className="cursor-pointer flex items-center justify-between gap-3 px-5 py-4 text-sm sm:text-base font-medium list-none [&::-webkit-details-marker]:hidden">
+                <span>Переглянути ще 6 наукових публікацій</span>
+                <span aria-hidden="true" className="text-xl leading-none group-open:rotate-45 transition-transform">+</span>
+              </summary>
+              <div className="border-t border-white/20 px-5">
+                {publications.slice(3).map((publication) => (
+                  <article key={publication.doi} className="py-4 border-b border-white/15 last:border-b-0">
+                    <p className="text-xs text-white/60 mb-1">{publication.journal}</p>
+                    <h4 className="text-sm sm:text-base font-medium leading-snug">{publication.title}</h4>
+                    <p className="text-xs text-white/65 mt-1" lang="en">{publication.original}</p>
+                    <a href={publication.url} target="_blank" rel="noopener noreferrer" className="inline-block mt-2 text-sm underline underline-offset-4 hover:text-white/75">
+                      Першоджерело · DOI: {publication.doi} ↗
+                    </a>
+                  </article>
+                ))}
+              </div>
+            </details>
             <p className="mt-6 text-sm text-white/70">Інші роботи та актуальний перелік публікацій: <a className="underline underline-offset-4 hover:text-white" href="https://orcid.org/0009-0002-3861-8116" target="_blank" rel="noopener noreferrer">ORCID 0009-0002-3861-8116 ↗</a></p>
           </section>
         )}
