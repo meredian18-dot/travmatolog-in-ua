@@ -16,6 +16,14 @@ const publications = [
                   summary: "Опис підходу до тимчасової стабілізації під час етапної реконструкції великих дефектів довгих кісток.",
                   url: "https://pubmed.ncbi.nlm.nih.gov/42582209/",
                   doi: "10.5005/jp-journals-10080-1664",
+                },
+                {
+                  title: "Біомеханіка тимчасової внутрішньої стабілізації",
+                  original: "Temporary internal stabilisation for staged reconstruction of critical long-bone defects: A biomechanical study",
+                  journal: "Injury · 2026",
+                  summary: "Біомеханічне дослідження конструкції для тимчасової стабілізації на етапах реконструктивного лікування.",
+                  url: "https://pubmed.ncbi.nlm.nih.gov/42784911/",
+                  doi: "10.1016/j.injury.2026.113731",
                 }
 ];
 
