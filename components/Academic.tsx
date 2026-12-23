@@ -101,18 +101,17 @@ export default function Academic({ dict, lang }: { dict: Dict; lang: string }) {
                 </article>
               ))}
             </div>
-            <p className="mt-5 text-sm sm:text-base text-white/80 leading-relaxed">
-              Інші мої наукові публікації можна переглянути в
-              {" "}
+            <div className="mt-5">
               <a
                 href="https://orcid.org/0009-0002-3861-8116"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="font-medium text-white underline underline-offset-4 hover:text-white/70"
+                aria-label="Переглянути всі наукові публікації у профілі ORCID"
+                className="inline-flex w-full sm:w-auto items-center justify-center gap-3 rounded-[8px] border border-white/35 bg-white/10 px-5 py-3 text-sm font-semibold text-white transition-colors hover:bg-white/20 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
               >
-                профілі ORCID ↗
-              </a>.
-            </p>
+                Інші публікації в ORCID <span aria-hidden="true">↗</span>
+              </a>
+            </div>
           </section>
         )}
       </div>
