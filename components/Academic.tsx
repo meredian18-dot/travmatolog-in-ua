@@ -59,10 +59,10 @@ export default function Academic({ dict, lang }: { dict: Dict; lang: string }) {
                 Наукові публікації
               </h3>
               <p className="mt-3 max-w-3xl text-white/75 leading-relaxed">
-                Вибрані рецензовані роботи за участю Максима Байди. Посилання ведуть до бібліографічних записів PubMed, де можна перевірити авторство та вихідні дані.
+                Вибрані наукові публікації за участю Максима Байди, від ранніх робіт із лікування незрощень до сучасних досліджень бойових травм та реконструктивної хірургії. Вихідні дані перевіряються за посиланнями на PubMed або сторінки журналів.
               </p>
             </div>
-            <div className="grid grid-cols-1 lg:grid-cols-3 gap-4">
+            <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-4">
               {[
                 {
                   title: "Шкала тяжкості бойових ушкоджень кінцівок (BTSS)",
@@ -88,21 +88,70 @@ export default function Academic({ dict, lang }: { dict: Dict; lang: string }) {
                   url: "https://pubmed.ncbi.nlm.nih.gov/42784911/",
                   doi: "10.1016/j.injury.2026.113731",
                 },
+                {
+                  title: "Концепція вибухової травми та шкала BTSS",
+                  original: "Blastotrauma: Concept and development of the blast trauma severity scale (BTSS) for explosion-related injuries",
+                  journal: "Wiadomości Lekarskie · 2026",
+                  summary: "Опис концепції вибухової травми та п'ятикомпонентної шкали BTSS на основі ретроспективних клінічних спостережень.",
+                  url: "https://pubmed.ncbi.nlm.nih.gov/42536950/",
+                  doi: "10.36740/WLek/222591",
+                },
+                {
+                  title: "BAIDA Clinical Decision Cycle — циклічна підтримка клінічних рішень",
+                  original: "BAIDA Clinical Decision Cycle: концептуальна циклічна модель підтримки клінічного ухвалення рішень при бойових ушкодженнях кінцівок",
+                  journal: "Український медичний часопис · 2026",
+                  summary: "Концептуальна модель послідовної оцінки та адаптації лікувальної тактики при бойових ушкодженнях кінцівок; потребує подальшої валідації.",
+                  url: "https://umj.com.ua/uk/publikatsia-280236-baida-clinical-decision-cycle-kontseptualna-tsiklichna-model-pidtrimki-klinichnogo-uhvalennya-rishen-pri-bojovih-ushkodzhennyah-kintsivok",
+                  doi: "10.32471/umj.1680-3051.280236",
+                },
+                {
+                  title: "Огляд сучасних досліджень бойових ушкоджень кінцівок",
+                  original: "Аналіз сучасних наукових джерел щодо бойових ушкоджень кінцівок: типологія, наслідки та перспективи лікування",
+                  journal: "Медична наука України · 2025",
+                  summary: "Огляд наукових джерел про вибухові ушкодження, реконструктивні стратегії та проблеми оцінювання тяжкості травми.",
+                  url: "https://doi.org/10.32345/2664-4738.4.2025.15",
+                  doi: "10.32345/2664-4738.4.2025.15",
+                },
+                {
+                  title: "Патофізіологія бойових ушкоджень нижніх кінцівок",
+                  original: "Pathophysiological mechanisms of combat injuries of the lower extremities and their impact on the choice of surgical tactics",
+                  journal: "Український науково-медичний молодіжний журнал · 2026",
+                  summary: "Огляд механізмів тканинних ушкоджень при бойовій травмі та їхнього значення для планування хірургічного лікування.",
+                  url: "https://mmj.nmuofficial.com/index.php/journal/article/download/684/607",
+                  doi: "10.32345/USMYJ.3(164).2026.119-127",
+                },
+                {
+                  title: "Жорсткість різних модифікацій кільцевих фіксаторів",
+                  original: "Stiffness parameters of various modifications of ring fixator",
+                  journal: "Медична наука України · 2022",
+                  summary: "Експериментальне порівняння конструкцій кільцевих апаратів зовнішньої фіксації та оцінка їхньої механічної жорсткості.",
+                  url: "https://doi.org/10.32345/2664-4738.3.2022.05",
+                  doi: "10.32345/2664-4738.3.2022.05",
+                },
+                {
+                  title: "Антизгортальна терапія у комплексному лікуванні незрощень гомілки",
+                  original: "Використання антизгортальних препаратів у комплексному лікуванні незрощень кісток гомілки",
+                  journal: "Медична наука України · 2022",
+                  summary: "Дослідження комплексного підходу до лікування незрощень кісток гомілки з аналізом показників гемостазу й місцевого стану тканин.",
+                  url: "https://doi.org/10.32345/2664-4738.4.2022.09",
+                  doi: "10.32345/2664-4738.4.2022.09",
+                },
               ].map((publication) => (
                 <article key={publication.doi} className="flex flex-col rounded-[10px] border border-white/25 bg-white/10 p-5 sm:p-6">
                   <p className="text-sm text-white/65 mb-3">{publication.journal}</p>
                   <h4 className="text-lg font-semibold leading-snug mb-3">{publication.title}</h4>
-                  <p className="text-xs text-white/65 leading-relaxed mb-4" lang="en">{publication.original}</p>
+                  <p className="text-xs text-white/65 leading-relaxed mb-4">{publication.original}</p>
                   <p className="text-sm leading-relaxed text-white/85 mb-6">{publication.summary}</p>
                   <div className="mt-auto pt-4 border-t border-white/20 flex flex-wrap items-center gap-x-4 gap-y-2">
                     <a href={publication.url} target="_blank" rel="noopener noreferrer" className="text-sm underline underline-offset-4 font-medium hover:text-white/70">
-                      Перевірити в PubMed ↗
+                      Переглянути першоджерело ↗
                     </a>
                     <span className="text-xs text-white/60">DOI: {publication.doi}</span>
                   </div>
                 </article>
               ))}
             </div>
+            <p className="mt-6 text-sm text-white/70">Інші роботи та актуальний перелік публікацій: <a className="underline underline-offset-4 hover:text-white" href="https://orcid.org/0009-0002-3861-8116" target="_blank" rel="noopener noreferrer">ORCID 0009-0002-3861-8116 ↗</a></p>
           </section>
         )}
       </div>
