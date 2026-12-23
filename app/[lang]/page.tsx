@@ -61,7 +61,7 @@ export default async function Home({
         <Treatments dict={dict} lang={loc} />
         <About dict={dict} />
         <StatsBar dict={dict} />
-        <Academic dict={dict} />
+        <Academic dict={dict} lang={loc} />
         <Technology dict={dict} />
         <BookOnline dict={dict} />
       </main>
